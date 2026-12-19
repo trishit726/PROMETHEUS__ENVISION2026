@@ -1,0 +1,82 @@
+[
+  {
+    "id": "ALT-001",
+    "type": "SOLAR_DROP",
+    "start_time": "2026-12-15T10:20:00.000Z",
+    "end_time": "2026-12-15T11:50:00.000Z",
+    "peak_score": 0.6235,
+    "severity": "LOW",
+    "channel_contributions": {
+      "batt_v": 0.24,
+      "temp_c": 0,
+      "current_a": 0.14,
+      "gyro_rads": 0,
+      "solar_w": 0.62,
+      "wheel_rpm": 0
+    }
+  },
+  {
+    "id": "ALT-002",
+    "type": "BATTERY_SAG",
+    "start_time": "2026-12-16T00:40:00.000Z",
+    "end_time": "2026-12-16T01:45:00.000Z",
+    "peak_score": 0.7542,
+    "severity": "MED",
+    "channel_contributions": {
+      "batt_v": 0.51,
+      "temp_c": 0.15,
+      "current_a": 0.34,
+      "gyro_rads": 0,
+      "solar_w": 0,
+      "wheel_rpm": 0
+    }
+  },
+  {
+    "id": "ALT-003",
+    "type": "WHEEL_OSCILLATION",
+    "start_time": "2026-12-16T16:10:00.000Z",
+    "end_time": "2026-12-16T17:55:00.000Z",
+    "peak_score": 0.9315,
+    "severity": "HIGH",
+    "channel_contributions": {
+      "batt_v": 0,
+      "temp_c": 0,
+      "current_a": 0.1,
+      "gyro_rads": 0.32,
+      "solar_w": 0,
+      "wheel_rpm": 0.58
+    }
+  },
+  {
+    "id": "ALT-004",
+    "type": "THERMAL_RAMP",
+    "start_time": "2026-12-17T07:20:00.000Z",
+    "end_time": "2026-12-17T10:10:00.000Z",
+    "peak_score": 0.9283,
+    "severity": "HIGH",
+    "channel_contributions": {
+      "batt_v": 0.14,
+      "temp_c": 0.64,
+      "current_a": 0.22,
+      "gyro_rads": 0,
+      "solar_w": 0,
+      "wheel_rpm": 0
+    }
+  },
+  {
+    "id": "ALT-005",
+    "type": "ATTITUDE_LOSS_TRANSIENT",
+    "start_time": "2026-12-17T23:20:00.000Z",
+    "end_time": "2026-12-18T00:45:00.000Z",
+    "peak_score": 0.999,
+    "severity": "CRIT",
+    "channel_contributions": {
+      "batt_v": 0.15,
+      "temp_c": 0.08,
+      "current_a": 0.08,
+      "gyro_rads": 0.35,
+      "solar_w": 0.06,
+      "wheel_rpm": 0.28
+    }
+  }
+]
