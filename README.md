@@ -8,6 +8,8 @@ Spacecraft anomaly intelligence using ESA Mission 2 telemetry. The notebook cove
 
 Open the [graph gallery](https://raw.githack.com/trishit726/PROMETHEUS__ENVISION2026/main/docs/index.html) for interactive Plotly charts. The gallery is served from the public repository through the third-party RawGitHack renderer. Use the chart toolbar to zoom and reset, hover for values, and select legend entries to show or hide series.
 
+**[Open the channel dashboard](https://raw.githack.com/trishit726/PROMETHEUS__ENVISION2026/main/docs/dashboard.html)** to switch between all Mission 2 channels, choose dates and view ESA annotation intervals. The dashboard uses published hourly summaries. Missing physical units appear as “unit unavailable.”
+
 | Graph | Interactive view |
 | --- | --- |
 | Sampling intervals by channel | [Explore](https://raw.githack.com/trishit726/PROMETHEUS__ENVISION2026/main/docs/graphs/sampling_intervals.html) |
@@ -15,7 +17,7 @@ Open the [graph gallery](https://raw.githack.com/trishit726/PROMETHEUS__ENVISION
 | Hourly channel correlations | [Explore](https://raw.githack.com/trishit726/PROMETHEUS__ENVISION2026/main/docs/graphs/hourly_correlations.html) |
 | Anomaly intervals by channel | [Explore](https://raw.githack.com/trishit726/PROMETHEUS__ENVISION2026/main/docs/graphs/anomaly_intervals_by_channel.html) |
 | Annotation timeline | [Explore](https://raw.githack.com/trishit726/PROMETHEUS__ENVISION2026/main/docs/graphs/annotation_timeline.html) |
-| Example telemetry view | [Explore](https://raw.githack.com/trishit726/PROMETHEUS__ENVISION2026/main/docs/graphs/example_telemetry.html) |
+| Saved example telemetry view | [Explore](https://raw.githack.com/trishit726/PROMETHEUS__ENVISION2026/main/docs/graphs/example_telemetry.html) |
 | Euclidean and Riemannian geometry | [Explore](https://raw.githack.com/trishit726/PROMETHEUS__ENVISION2026/main/docs/graphs/riemannian_vs_euclidean.html) |
 
 The gallery contains saved chart views. The full channel and date selector runs in the [Colab notebook](https://colab.research.google.com/github/trishit726/PROMETHEUS__ENVISION2026/blob/main/PS03_Mission2_Rounds_1_2.ipynb).

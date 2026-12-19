@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROMETHEUS · Channel dashboard</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+*{box-sizing:border-box}body{font:16px system-ui,sans-serif;background:#f4f7fb;color:#18243a;margin:0}
+main{max-width:1150px;margin:2rem auto;padding:0 1rem}a{color:#2459a6}h1{margin:.6rem 0}
+.controls,.chart{background:white;border:1px solid #dbe3ee;border-radius:12px;padding:1rem;margin:1rem 0}
+.controls{display:flex;flex-wrap:wrap;gap:1rem;align-items:end}label{display:grid;gap:.35rem;font-weight:600}
+select,input,button{font:inherit;padding:.6rem;border:1px solid #aab8cb;border-radius:6px;background:white;color:#18243a}
+select{max-width:100%}button{background:#2459a6;color:white;border:0;cursor:pointer}
+#plot{min-height:460px}.muted{color:#52627a;font-size:.9rem}.legend span{display:inline-block;margin-right:1rem}
+.dot{width:.8rem;height:.8rem;border-radius:3px;display:inline-block;margin-right:.35rem}
+#status{min-height:1.5em}
+</style>
+</head>
+<body><main>
+<a href="index.html">← Graph gallery</a>
+<h1>Mission 2 channel dashboard</h1>
+<p class="muted">Select a channel and dates to explore hourly telemetry summaries and ESA annotations.</p>
+<div class="controls">
+<label>Channel<select id="channel" disabled></select></label>
+<label>Start date<input type="date" id="start"></label>
+<label>End date<input type="date" id="end"></label>
+<button id="update" disabled>Update view</button>
+</div>
+<div class="chart">
+<div id="status" role="status" class="muted">Loading channel catalogue…</div>
+<div id="plot"></div>
+<p class="legend muted"><span><i class="dot" style="background:#e68787"></i>Anomaly</span>
+<span><i class="dot" style="background:#efc77b"></i>Other ESA annotation</span></p>
+</div>
+<p class="muted">Channel and subsystem identifiers are anonymized. Numeric views show hourly mean and observed range.
+Categorical views show the most frequent value per hour. Longer numeric ranges are aggregated to keep the chart responsive.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const base=location.hostname.endsWith("raw.githack.com")
+  ?"https://raw.githubusercontent.com/trishit726/PROMETHEUS__ENVISION2026/main/docs/dashboard/data/"
+  :"dashboard/data/";
+const day=86400000, hour=3600000;
+let catalog=[], current=null, requestId=0;
+const dateString=ms=>new Date(ms).toISOString().slice(0,10);
+const label=m=>m.channel+" · "+(m.subsystem||"subsystem unavailable");
+async function getJSON(url){
+  const r=await fetch(url);
+  if(!r.ok)throw Error("HTTP "+r.status);
+  return r.json();
+}
+async function unpack(text){
+  const bytes=Uint8Array.from(atob(text),c=>c.charCodeAt(0));
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate"));
+  return new DataView(await new Response(stream).arrayBuffer());
+}
+function setDates(data){
+  const m=data.meta;
+  const anomaly=data.events.find(e=>e[2]==="Anomaly");
+  const center=anomaly?anomaly[0]*1000:(m.firstHour??0)*hour;
+  $("start").value=dateString(center-day);
+  $("end").value=dateString(center+day);
+}
+function draw(){
+  if(!current)return;
+  const start=Date.parse($("start").value+"T00:00:00Z");
+  const end=Date.parse($("end").value+"T00:00:00Z")+day;
+  if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start){
+    $("status").textContent="Choose a valid date range.";return;
+  }
+  const {meta:m,view:v,categories,events}=current;
+  const numeric=m.kind==="numeric", stride=numeric?32:12;
+  const step=Math.max(1,Math.ceil((end-start)/hour/1500));
+  const bins=new Map();
+  for(let p=0;p+stride<=v.byteLength;p+=stride){
+    const h=v.getInt32(p,true), ms=h*hour;
+    if(ms<start||ms>=end)continue;
+    const key=numeric?Math.floor(h/step)*step:h;
+    if(numeric){
+      const mean=v.getFloat64(p+4,true), min=v.getFloat64(p+12,true),
+        max=v.getFloat64(p+20,true), n=v.getUint32(p+28,true);
+      const b=bins.get(key)||{sum:0,n:0,min:Infinity,max:-Infinity};
+      b.sum+=mean*n;b.n+=n;b.min=Math.min(b.min,min);b.max=Math.max(b.max,max);bins.set(key,b);
+    }else{
+      bins.set(key,{value:categories[v.getUint32(p+4,true)],n:v.getUint32(p+8,true)});
+    }
+  }
+  const x=[], mean=[], low=[], high=[], counts=[];
+  for(const [h,b] of bins){
+    x.push(new Date(h*hour).toISOString());
+    mean.push(numeric?b.sum/b.n:b.value);counts.push(b.n);
+    if(numeric){low.push(b.min);high.push(b.max);}
+  }
+  const traces=numeric?[
+    {x,y:low,mode:"lines",line:{width:0},name:"Minimum",showlegend:false,hoverinfo:"skip"},
+    {x,y:high,mode:"lines",line:{width:0},fill:"tonexty",fillcolor:"rgba(53,125,210,.18)",name:"Observed range"},
+    {x,y:mean,customdata:counts,mode:"lines",line:{color:"#2463a8",width:2},name:"Mean",
+      hovertemplate:"%{x}<br>Mean: %{y}<br>Readings: %{customdata}<extra></extra>"}
+  ]:[{x,y:mean,customdata:counts,mode:"lines+markers",line:{shape:"hv",color:"#2463a8"},
+       name:"Hourly mode",hovertemplate:"%{x}<br>%{y}<extra></extra>"}];
+  const overlap=events.filter(e=>e[0]*1000<end&&e[1]*1000>=start);
+  const shapes=overlap.slice(0,200).map(e=>({
+    type:"rect",xref:"x",yref:"paper",x0:new Date(Math.max(start,e[0]*1000)).toISOString(),
+    x1:new Date(Math.min(end,e[1]*1000)).toISOString(),y0:0,y1:1,layer:"below",
+    fillcolor:e[2]==="Anomaly"?"rgba(220,60,55,.20)":"rgba(240,170,40,.22)",line:{width:0}
+  }));
+  $("status").textContent=overlap.length+" overlapping annotation intervals"+
+    (overlap.length>200?" (first 200 shaded)":"")+
+    (x.length?"":" · No readings in this range.");
+  Plotly.react("plot",traces,{
+    title:{text:label(m)+"<br><sup>"+(m.unit||"Unit not provided")+" · ESA annotations</sup>",x:.02},
+    template:"plotly_white",height:510,margin:{l:75,r:25,t:80,b:95},
+    xaxis:{title:"Anonymised time",range:[new Date(start).toISOString(),new Date(end).toISOString()]},
+    yaxis:{title:numeric?"Value ("+(m.unit||"unit unavailable")+")":"Categorical value"},
+    shapes,legend:{orientation:"h",y:-.24}
+  },{responsive:true,displaylogo:false});
+}
+async function loadChannel(reset=true){
+  const id=++requestId;
+  $("status").textContent="Loading channel…";
+  $("update").disabled=true;current=null;
+  try{
+    const data=await getJSON(base+$("channel").value+".json");
+    const view=await unpack(data.data);
+    if(id!==requestId)return;
+    current={...data,view};
+    if(reset)setDates(data);
+    $("update").disabled=false;draw();
+  }catch(e){if(id===requestId)$("status").textContent="Unable to load channel: "+e.message;}
+}
+async function init(){
+  try{
+    catalog=await getJSON(base+"catalog.json");
+    catalog.sort((a,b)=>a.channel.localeCompare(b.channel,undefined,{numeric:true}));
+    for(const m of catalog){
+      const option=document.createElement("option");
+      option.value=m.channel;option.textContent=label(m)+" | "+(m.unit||"unit unavailable");
+      $("channel").appendChild(option);
+    }
+    $("channel").value=catalog.some(m=>m.channel==="channel_15")?"channel_15":catalog[0].channel;
+    $("channel").disabled=false;
+    $("channel").addEventListener("change",()=>loadChannel());
+    $("update").addEventListener("click",draw);
+    await loadChannel();
+  }catch(e){$("status").textContent="Unable to load dashboard: "+e.message;}
+}
+init();
+</script>
+</body></html>
