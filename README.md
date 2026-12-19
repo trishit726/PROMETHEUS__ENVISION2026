@@ -1,5 +1,7 @@
 # PROMETHEUS — Spacecraft Anomaly Intelligence
 
+> **Interactive dashboard:** the React/Vite application in [`PROMETHEUS_Dashboard/`](PROMETHEUS_Dashboard/README.md) compares the exported OPS-SAT-AD models and includes interactive evaluation charts, channel and feature heatmaps, an alert queue, and segment inspection. Run it locally with Node.js 20+ using `cd PROMETHEUS_Dashboard`, `npm ci`, and `npm run dev`.
+
 > **Main Application:** Interactive **Streamlit Satellite Telemetry Monitoring Console** (`app.py`) for exported **ESA OPS-SAT-AD** anomaly detection results — featuring live threshold recomputation, Operator/Analyst view modes, explainable feature attribution, synced telemetry & error localization, data-driven insights, Guided Demo mode, and transparent model evaluation.
 >
 > This repository also preserves the earlier **ESA Mission 2** exploratory notebook, reference report, geometry comparison, and published interactive Plotly gallery (`docs/`).
@@ -77,6 +79,7 @@ python selftest.py
 | `plot_riemannian_vs_euclidean.py` | Euclidean vs Riemannian covariance geometry visualization script |
 | `scripts/build_dashboard.py` | Static generator for the Mission 2 HTML dashboard in `docs/` |
 | `docs/` | Published interactive Plotly graph gallery and Mission 2 hourly channel dashboard |
+| `PROMETHEUS_Dashboard/` | React/Vite dashboard with OPS-SAT-AD model comparison, heatmaps, alert review, and historical Mission 2 replay |
 
 ---
 

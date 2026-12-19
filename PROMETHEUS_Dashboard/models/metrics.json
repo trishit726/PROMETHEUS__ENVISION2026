@@ -1,0 +1,266 @@
+{
+  "model": "AIRM plus robust channel-marginal score",
+  "threshold": 8.953077667130533,
+  "false_alert_budget_per_day": 1.0,
+  "selection_rule": "Select score and threshold on validation by window F1 under the fixed false-alert episode budget; test labels are not used for selection.",
+  "score_definition": {
+    "channel_scores": "absolute robust z-scores of window mean and std, calibrated with normal training windows",
+    "marginal_score": "mean of the top 5% (ceil) across 47 mean and 47 std channel scores",
+    "fusion": "equal average of training-normal robust z-scores for AIRM distance and combined marginal score"
+  },
+  "selected_score": "channel_mean_top5pct",
+  "validation_candidates": {
+    "airm_spd": {
+      "threshold": 7.946256803194756,
+      "window_metrics": {
+        "precision": 0.4228571428571429,
+        "recall": 0.5056947608200456,
+        "f1": 0.46058091286307057,
+        "confusion_matrix": [
+          [
+            16736,
+            303
+          ],
+          [
+            217,
+            222
+          ]
+        ],
+        "predicted_windows": 525,
+        "average_precision": 0.34958500665190456
+      },
+      "event_metrics": {
+        "event_count": 142,
+        "detected_events": 129,
+        "event_recall": 0.9084507042253521,
+        "alert_episodes": 392,
+        "matched_alert_episodes": 129,
+        "false_alert_episodes": 263,
+        "false_alarms_per_day": 0.7218664226898445,
+        "median_detection_delay_seconds": 1830.678,
+        "scored_event_count": 142,
+        "strict_anomaly_event_recall": 0.2,
+        "strict_anomaly_event_count": 5,
+        "rare_event_recall": 0.9562043795620438,
+        "rare_event_count": 137
+      }
+    },
+    "channel_mean_top5pct": {
+      "threshold": 8.953077667130533,
+      "window_metrics": {
+        "precision": 0.72,
+        "recall": 0.5740318906605922,
+        "f1": 0.6387832699619771,
+        "confusion_matrix": [
+          [
+            16941,
+            98
+          ],
+          [
+            187,
+            252
+          ]
+        ],
+        "predicted_windows": 350,
+        "average_precision": 0.6461270733620861
+      },
+      "event_metrics": {
+        "event_count": 142,
+        "detected_events": 133,
+        "event_recall": 0.9366197183098591,
+        "alert_episodes": 178,
+        "matched_alert_episodes": 133,
+        "false_alert_episodes": 45,
+        "false_alarms_per_day": 0.12351326623970724,
+        "median_detection_delay_seconds": 1942.647,
+        "scored_event_count": 142,
+        "strict_anomaly_event_recall": 0.4,
+        "strict_anomaly_event_count": 5,
+        "rare_event_recall": 0.9708029197080292,
+        "rare_event_count": 137
+      }
+    },
+    "channel_std_top5pct": {
+      "threshold": 6.770249433278012,
+      "window_metrics": {
+        "precision": 0.39359267734553777,
+        "recall": 0.7835990888382688,
+        "f1": 0.523990860624524,
+        "confusion_matrix": [
+          [
+            16509,
+            530
+          ],
+          [
+            95,
+            344
+          ]
+        ],
+        "predicted_windows": 874,
+        "average_precision": 0.4385053663926886
+      },
+      "event_metrics": {
+        "event_count": 142,
+        "detected_events": 138,
+        "event_recall": 0.971830985915493,
+        "alert_episodes": 221,
+        "matched_alert_episodes": 138,
+        "false_alert_episodes": 83,
+        "false_alarms_per_day": 0.22781335773101558,
+        "median_detection_delay_seconds": 2949.5025,
+        "scored_event_count": 142,
+        "strict_anomaly_event_recall": 0.4,
+        "strict_anomaly_event_count": 5,
+        "rare_event_recall": 1.0,
+        "rare_event_count": 137
+      }
+    },
+    "channel_marginal_top5pct": {
+      "threshold": 6.300054593650167,
+      "window_metrics": {
+        "precision": 0.39702517162471396,
+        "recall": 0.7904328018223234,
+        "f1": 0.5285605483625285,
+        "confusion_matrix": [
+          [
+            16512,
+            527
+          ],
+          [
+            92,
+            347
+          ]
+        ],
+        "predicted_windows": 874,
+        "average_precision": 0.5099492367744732
+      },
+      "event_metrics": {
+        "event_count": 142,
+        "detected_events": 140,
+        "event_recall": 0.9859154929577465,
+        "alert_episodes": 231,
+        "matched_alert_episodes": 140,
+        "false_alert_episodes": 91,
+        "false_alarms_per_day": 0.24977127172918573,
+        "median_detection_delay_seconds": 2875.7925,
+        "scored_event_count": 142,
+        "strict_anomaly_event_recall": 0.6,
+        "strict_anomaly_event_count": 5,
+        "rare_event_recall": 1.0,
+        "rare_event_count": 137
+      }
+    },
+    "airm_plus_channel_marginal": {
+      "threshold": 2.813633458212747,
+      "window_metrics": {
+        "precision": 0.38215102974828374,
+        "recall": 0.7608200455580866,
+        "f1": 0.5087585681645088,
+        "confusion_matrix": [
+          [
+            16499,
+            540
+          ],
+          [
+            105,
+            334
+          ]
+        ],
+        "predicted_windows": 874,
+        "average_precision": 0.49765575994904876
+      },
+      "event_metrics": {
+        "event_count": 142,
+        "detected_events": 139,
+        "event_recall": 0.9788732394366197,
+        "alert_episodes": 279,
+        "matched_alert_episodes": 139,
+        "false_alert_episodes": 140,
+        "false_alarms_per_day": 0.38426349496797807,
+        "median_detection_delay_seconds": 2825.712,
+        "scored_event_count": 142,
+        "strict_anomaly_event_recall": 0.4,
+        "strict_anomaly_event_count": 5,
+        "rare_event_recall": 1.0,
+        "rare_event_count": 137
+      }
+    }
+  },
+  "test": {
+    "precision": 0.9571899012074643,
+    "recall": 0.5372766481823783,
+    "f1": 0.6882399368587213,
+    "confusion_matrix": [
+      [
+        24526,
+        39
+      ],
+      [
+        751,
+        872
+      ]
+    ],
+    "predicted_windows": 911,
+    "average_precision": 0.6657547201626411,
+    "event": {
+      "event_count": 303,
+      "detected_events": 253,
+      "event_recall": 0.834983498349835,
+      "alert_episodes": 282,
+      "matched_alert_episodes": 253,
+      "false_alert_episodes": 29,
+      "false_alarms_per_day": 0.053154116389185886,
+      "median_detection_delay_seconds": 1817.529,
+      "scored_event_count": 303,
+      "strict_anomaly_event_recall": 0.2,
+      "strict_anomaly_event_count": 5,
+      "rare_event_recall": 0.8859060402684564,
+      "rare_event_count": 298
+    },
+    "strict_anomaly_window_recall": 0.011764705882352941,
+    "rare_event_window_recall": 0.5662337662337662
+  },
+  "model1_test_reference": {
+    "precision": 0.6364428945074107,
+    "recall": 0.44978434996919286,
+    "f1": 0.5270758122743683,
+    "confusion_matrix": [
+      [
+        24148,
+        417
+      ],
+      [
+        893,
+        730
+      ]
+    ],
+    "predicted_windows": 1147,
+    "average_precision": 0.422840225746365,
+    "event": {
+      "event_count": 303,
+      "detected_events": 192,
+      "event_recall": 0.6336633663366337,
+      "alert_episodes": 596,
+      "matched_alert_episodes": 192,
+      "false_alert_episodes": 404,
+      "false_alarms_per_day": 0.7404918283183137,
+      "median_detection_delay_seconds": 1920.6599999999999,
+      "scored_event_count": 303,
+      "strict_anomaly_event_recall": 0.2,
+      "strict_anomaly_event_count": 5,
+      "rare_event_recall": 0.6610738255033557,
+      "rare_event_count": 298
+    }
+  },
+  "change_vs_model1": {
+    "precision": 0.3207470067000536,
+    "recall": 0.08749229821318544,
+    "f1": 0.16116412458435303
+  },
+  "calibration": {
+    "airm_score_center": 6.835277865573666,
+    "airm_score_scale": 0.3491014988872871,
+    "marginal_score_center": 2.3642780812604984,
+    "marginal_score_scale": 1.2873962555678065
+  }
+}

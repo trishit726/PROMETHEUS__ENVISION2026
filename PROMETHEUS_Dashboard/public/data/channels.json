@@ -1,0 +1,50 @@
+[
+  {
+    "key": "batt_v",
+    "label": "BATTERY BUS VOLTAGE",
+    "unit": "V",
+    "line_style": "solid",
+    "normal_min": 27.2,
+    "normal_max": 29.4
+  },
+  {
+    "key": "temp_c",
+    "label": "CORE THERMAL PLATE",
+    "unit": "C",
+    "line_style": "dash",
+    "normal_min": 14,
+    "normal_max": 32
+  },
+  {
+    "key": "current_a",
+    "label": "BUS LOAD CURRENT",
+    "unit": "A",
+    "line_style": "dot",
+    "normal_min": 3,
+    "normal_max": 7.4
+  },
+  {
+    "key": "gyro_rads",
+    "label": "GYRO Z-AXIS RATE",
+    "unit": "rad/s",
+    "line_style": "dashdot",
+    "normal_min": -0.015,
+    "normal_max": 0.015
+  },
+  {
+    "key": "solar_w",
+    "label": "SOLAR ARRAY OUTPUT",
+    "unit": "W",
+    "line_style": "solid",
+    "normal_min": 0,
+    "normal_max": 490
+  },
+  {
+    "key": "wheel_rpm",
+    "label": "REACTION WHEEL 02",
+    "unit": "RPM",
+    "line_style": "longdash",
+    "normal_min": 1850,
+    "normal_max": 2550
+  }
+]
