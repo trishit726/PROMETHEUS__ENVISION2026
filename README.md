@@ -6,17 +6,17 @@ Spacecraft anomaly intelligence using ESA Mission 2 telemetry. The notebook cove
 
 ## Interactive graphs
 
-Open the [graph gallery](https://trishit726.github.io/PROMETHEUS__ENVISION2026/) for interactive Plotly charts. Use the chart toolbar to zoom and reset, hover for values, and select legend entries to show or hide series.
+Open the [graph gallery](https://raw.githack.com/trishit726/PROMETHEUS__ENVISION2026/main/docs/index.html) for interactive Plotly charts. The gallery is served from the public repository through the third-party RawGitHack renderer. Use the chart toolbar to zoom and reset, hover for values, and select legend entries to show or hide series.
 
 | Graph | Interactive view |
 | --- | --- |
-| Sampling intervals by channel | [Explore](https://trishit726.github.io/PROMETHEUS__ENVISION2026/graphs/sampling_intervals.html) |
-| Annotation categories | [Explore](https://trishit726.github.io/PROMETHEUS__ENVISION2026/graphs/annotation_categories.html) |
-| Hourly channel correlations | [Explore](https://trishit726.github.io/PROMETHEUS__ENVISION2026/graphs/hourly_correlations.html) |
-| Anomaly intervals by channel | [Explore](https://trishit726.github.io/PROMETHEUS__ENVISION2026/graphs/anomaly_intervals_by_channel.html) |
-| Annotation timeline | [Explore](https://trishit726.github.io/PROMETHEUS__ENVISION2026/graphs/annotation_timeline.html) |
-| Example telemetry view | [Explore](https://trishit726.github.io/PROMETHEUS__ENVISION2026/graphs/example_telemetry.html) |
-| Euclidean and Riemannian geometry | [Explore](https://trishit726.github.io/PROMETHEUS__ENVISION2026/graphs/riemannian_vs_euclidean.html) |
+| Sampling intervals by channel | [Explore](https://raw.githack.com/trishit726/PROMETHEUS__ENVISION2026/main/docs/graphs/sampling_intervals.html) |
+| Annotation categories | [Explore](https://raw.githack.com/trishit726/PROMETHEUS__ENVISION2026/main/docs/graphs/annotation_categories.html) |
+| Hourly channel correlations | [Explore](https://raw.githack.com/trishit726/PROMETHEUS__ENVISION2026/main/docs/graphs/hourly_correlations.html) |
+| Anomaly intervals by channel | [Explore](https://raw.githack.com/trishit726/PROMETHEUS__ENVISION2026/main/docs/graphs/anomaly_intervals_by_channel.html) |
+| Annotation timeline | [Explore](https://raw.githack.com/trishit726/PROMETHEUS__ENVISION2026/main/docs/graphs/annotation_timeline.html) |
+| Example telemetry view | [Explore](https://raw.githack.com/trishit726/PROMETHEUS__ENVISION2026/main/docs/graphs/example_telemetry.html) |
+| Euclidean and Riemannian geometry | [Explore](https://raw.githack.com/trishit726/PROMETHEUS__ENVISION2026/main/docs/graphs/riemannian_vs_euclidean.html) |
 
 The gallery contains saved chart views. The full channel and date selector runs in the [Colab notebook](https://colab.research.google.com/github/trishit726/PROMETHEUS__ENVISION2026/blob/main/PS03_Mission2_Rounds_1_2.ipynb).
 
@@ -24,27 +24,27 @@ The gallery contains saved chart views. The full channel and date selector runs 
 
 ### Sampling intervals
 
-[![Sampling intervals](docs/previews/sampling_intervals.png)](https://trishit726.github.io/PROMETHEUS__ENVISION2026/graphs/sampling_intervals.html)
+[![Sampling intervals](docs/previews/sampling_intervals.png)](https://raw.githack.com/trishit726/PROMETHEUS__ENVISION2026/main/docs/graphs/sampling_intervals.html)
 
 ### Annotation categories
 
-[![Annotation categories](docs/previews/annotation_categories.png)](https://trishit726.github.io/PROMETHEUS__ENVISION2026/graphs/annotation_categories.html)
+[![Annotation categories](docs/previews/annotation_categories.png)](https://raw.githack.com/trishit726/PROMETHEUS__ENVISION2026/main/docs/graphs/annotation_categories.html)
 
 ### Hourly correlations
 
-[![Hourly correlations](docs/previews/hourly_correlations.png)](https://trishit726.github.io/PROMETHEUS__ENVISION2026/graphs/hourly_correlations.html)
+[![Hourly correlations](docs/previews/hourly_correlations.png)](https://raw.githack.com/trishit726/PROMETHEUS__ENVISION2026/main/docs/graphs/hourly_correlations.html)
 
 ### Anomaly intervals by channel
 
-[![Anomaly intervals](docs/previews/anomaly_intervals_by_channel.png)](https://trishit726.github.io/PROMETHEUS__ENVISION2026/graphs/anomaly_intervals_by_channel.html)
+[![Anomaly intervals](docs/previews/anomaly_intervals_by_channel.png)](https://raw.githack.com/trishit726/PROMETHEUS__ENVISION2026/main/docs/graphs/anomaly_intervals_by_channel.html)
 
 ### Annotation timeline
 
-[![Annotation timeline](docs/previews/annotation_timeline.png)](https://trishit726.github.io/PROMETHEUS__ENVISION2026/graphs/annotation_timeline.html)
+[![Annotation timeline](docs/previews/annotation_timeline.png)](https://raw.githack.com/trishit726/PROMETHEUS__ENVISION2026/main/docs/graphs/annotation_timeline.html)
 
 ### Geometry comparison
 
-[![Geometry comparison](docs/previews/riemannian_vs_euclidean.png)](https://trishit726.github.io/PROMETHEUS__ENVISION2026/graphs/riemannian_vs_euclidean.html)
+[![Geometry comparison](docs/previews/riemannian_vs_euclidean.png)](https://raw.githack.com/trishit726/PROMETHEUS__ENVISION2026/main/docs/graphs/riemannian_vs_euclidean.html)
 
 ## Run the notebook
 
