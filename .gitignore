@@ -1,4 +1,20 @@
+# Existing repo ignores
 /tmp/
 /tools/
 /ESA_Mission2_Cleaned/
 /PS03_Mission2_R1_R2_report.zip
+
+# Python & Streamlit local artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+.env
+.DS_Store
+Thumbs.db
+
+# Unrelated Colab sample data
+/sample data/
+/outputs/anscombe.json
